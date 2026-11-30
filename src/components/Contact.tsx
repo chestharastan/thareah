@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { SITE } from '../data';
 import { SectionLabel } from './ui';
 
-const NEEDS = ['Branding', 'Website', 'Web app', 'AI agent', 'Telegram shop', 'Something else'];
+const NEEDS = ['Website', 'Web app', 'AI agent', 'Telegram shop', 'Something else'];
 
 export default function Contact() {
   const ref = useRef<HTMLElement>(null);
@@ -60,7 +60,7 @@ export default function Contact() {
       className="overflow-x-clip rounded-t-[2rem] bg-accent pb-16 pt-20 text-black md:rounded-t-[3.5rem] md:pb-24 md:pt-28"
     >
       <div className="page-x">
-        <SectionLabel index="07" onAccent>
+        <SectionLabel index="06" onAccent>
           Contact
         </SectionLabel>
       </div>

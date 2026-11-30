@@ -7,7 +7,7 @@ import type { Experience, Pillar, PillarId, Project, ProjectCategory, Service } 
  *    1. Put its image in  public/images/work/
  *       (WebP or JPG, about 1400px wide, ideally under 300 KB)
  *    2. Copy one of the entries in PROJECTS below and edit it.
- *       - category:  'web' | 'ai' | 'branding' | 'poster'
+ *       - category:  'web' | 'ai'
  *       - featured:  true  → also shows in the "Selected work" scroller
  *       - cover:     optional 4:3 picture for cards (e.g. a mockup);
  *                    the project page still shows `image` and `gallery`
@@ -26,17 +26,16 @@ export const SITE = {
   timeZone: 'Asia/Phnom_Penh',
   email: 'dohloot@gmail.com',
   intro:
-    "Hi, I'm Thareah, a freelance designer and full-stack developer, and the founder of ThaFlow. I build brands, websites and AI tools that look sharp and work smart.",
+    "Hi, I'm Thareah, a freelance full-stack developer and AI engineer, and the founder of ThaFlow. I build websites, web apps and AI tools that look sharp and work smart.",
   // Words wrapped in *stars* are highlighted.
   statement:
-    "I'm a designer who codes and a developer who designs. I help businesses turn ideas into *brands,* *websites* and *AI* *tools* that are clean, fast and genuinely useful.",
+    "I'm a full-stack developer and AI engineer. I help businesses turn ideas into *websites,* *web* *apps* and *AI* *tools* that are clean, fast and genuinely useful.",
   // Paste your profile links here. Entries with an empty url are hidden.
   socials: [
     { label: 'Telegram', url: '' },
     { label: 'LinkedIn', url: '' },
     { label: 'GitHub', url: 'https://github.com/chestharastan' },
     { label: 'Hugging Face', url: 'https://huggingface.co/Thareah' },
-    { label: 'Behance', url: '' },
   ],
 };
 
@@ -44,12 +43,12 @@ export const SITE = {
 export const PROFILE = {
   photo: '/images/profile.webp',
   avatar: '/images/profile-avatar.webp',
-  role: 'Designer, developer & founder of ThaFlow',
-  lead: 'I work with businesses on brand identities, websites and AI tools, from the first sketch to the finished product.',
+  role: 'Full-stack developer, AI engineer & founder of ThaFlow',
+  lead: 'I work with businesses on websites, web apps and AI tools, from the first idea to the finished product.',
   text: 'I also run ThaFlow, my own initiative for practical, private AI that speaks Khmer: document OCR, speech to text and a CV builder that run on your own device.',
   facts: [
     { label: 'Based in', value: 'Phnom Penh, Cambodia' },
-    { label: 'Focus', value: 'Design, web & AI' },
+    { label: 'Focus', value: 'Web & AI' },
     { label: 'Building', value: 'ThaFlow' },
     { label: 'Works in', value: 'Khmer & English' },
   ],
@@ -67,8 +66,6 @@ export const NAV_LINKS = [
 export const CATEGORIES: { id: ProjectCategory; label: string }[] = [
   { id: 'web', label: 'Web' },
   { id: 'ai', label: 'AI' },
-  { id: 'branding', label: 'Branding' },
-  { id: 'poster', label: 'Poster' },
 ];
 
 export const categoryLabel = (id: ProjectCategory) =>
@@ -76,17 +73,11 @@ export const categoryLabel = (id: ProjectCategory) =>
 
 export const PILLARS: Pillar[] = [
   {
-    id: 'design',
-    title: 'Design',
-    text: 'Logos, brand identities, posters and social media graphics.',
-    categories: ['branding', 'poster'],
-    showcase: ['poster-coffee', 'arcwave', 'poster-pchum-ben'],
-  },
-  {
     id: 'web',
     title: 'Web',
     text: 'Responsive websites, dashboards and full-stack web apps.',
     categories: ['web'],
+    showcase: ['solara-sands-resort', 'novahq', 'thaflow-cv'],
   },
   {
     id: 'ai',
@@ -104,16 +95,10 @@ export const projectsInPillar = (id: PillarId) => {
 
 export const SERVICES: Service[] = [
   {
-    title: 'Graphic Design',
+    title: 'Website Development',
     description:
-      'Modern visual identities for businesses: logos, brand assets, marketing materials and social media graphics that communicate clearly.',
-    deliverables: ['Logo & brand identity', 'Social media graphics', 'Posters, flyers & print'],
-  },
-  {
-    title: 'Website Design',
-    description:
-      'Responsive, user-focused websites with clean layouts and engaging interactions that strengthen your brand.',
-    deliverables: ['UI/UX design', 'Responsive layouts', 'Interactive prototypes'],
+      'Fast, responsive websites for businesses: clear layouts, smooth interactions and pages that load quickly on any device.',
+    deliverables: ['Business & landing pages', 'Responsive layouts', 'Scroll animations'],
   },
   {
     title: 'Web App Development',
@@ -191,7 +176,7 @@ export const PROJECTS: Project[] = [
       '/images/work/thaflow-light.webp',
       '/images/work/thaflow-about.webp',
     ],
-    tags: ['Three.js', 'WebGL shaders', 'Vite', 'Khmer & English', 'Brand identity'],
+    tags: ['Three.js', 'WebGL shaders', 'Vite', 'Khmer & English'],
     liveUrl: 'https://thaflow.thareah.com/',
     links: [{ label: 'GitHub', url: 'https://github.com/chestharastan/ThaFlow' }],
     featured: true,
@@ -354,137 +339,5 @@ export const PROJECTS: Project[] = [
       { label: 'Retrieval recall', value: '98.2%' },
       { label: 'Context window', value: '128K' },
     ],
-  },
-
-  // ── Branding ─────────────────────────────────────────────────────────
-  {
-    id: 'cafe-bean-harmony',
-    title: 'Cafe Bean Harmony',
-    category: 'branding',
-    year: '2026',
-    summary: 'Warm coffee-shop identity: cup, steam and leaves in one circular mark.',
-    description:
-      'Logo design for Cafe Bean Harmony. The circular mark brings together a coffee cup, rising steam and coffee leaves, symbolising warmth, aroma and the quality of the beans.',
-    image: '/images/work/cafe-bean-harmony.webp',
-    cover: '/images/work/cafe-bean-harmony-cover.webp',
-    gallery: ['/images/work/cafe-bean-harmony-mark.webp', '/images/work/cafe-bean-harmony-story.webp'],
-    tags: ['Logo', 'Brand identity', 'Mockups'],
-    featured: true,
-  },
-  {
-    id: 'arcwave',
-    title: 'ArcWave Solution',
-    category: 'branding',
-    year: '2025',
-    summary: 'Bold, forward-moving logo built on a precise construction grid.',
-    description:
-      'Brand identity for ArcWave Solution. The arrow-like mark is drawn on a strict circular grid and works in colour, black and reverse. Shown here on stationery and storefront signage.',
-    image: '/images/work/arcwave.webp',
-    cover: '/images/work/arcwave-cover.webp',
-    gallery: [
-      '/images/work/arcwave-logo.webp',
-      '/images/work/arcwave-grid.webp',
-      '/images/work/arcwave-mono.webp',
-      '/images/work/arcwave-paper.webp',
-    ],
-    tags: ['Logo', 'Brand identity', 'Grid system', 'Signage'],
-    featured: true,
-  },
-  {
-    id: 'bespire',
-    title: 'BeSpire',
-    category: 'branding',
-    year: '2025',
-    summary: 'Identity for BeSpire, a business growth & strategy platform.',
-    description:
-      'Logo and brand guidelines for BeSpire, a business growth and strategy platform. A geometric mark, a defined colour palette and a construction grid keep the brand consistent across web and mobile.',
-    image: '/images/work/bespire.webp',
-    cover: '/images/work/bespire-cover.webp',
-    gallery: ['/images/work/bespire-guide.webp', '/images/work/bespire-grid.webp'],
-    tags: ['Logo', 'Brand guidelines', 'Colour palette'],
-  },
-  {
-    id: 'rumduol',
-    title: 'Rumduol',
-    category: 'branding',
-    year: '2024',
-    summary: 'Identity inspired by the Rumduol, Cambodia’s national flower.',
-    description:
-      'A brand identity inspired by the Rumduol flower: soft botanical shapes, warm yellows and refined typography, applied across stationery and print.',
-    image: '/images/work/rumduol.webp',
-    cover: '/images/work/rumduol-cover.webp',
-    tags: ['Logo', 'Brand identity', 'Stationery'],
-  },
-  {
-    id: 'editorial-brand-system',
-    title: 'Editorial Brand System',
-    category: 'branding',
-    year: '2024',
-    summary: 'Catalogue and brand assets built on Swiss grids, white space and a clear type hierarchy.',
-    description:
-      'A design system for a printed catalogue and brand-asset package: high-contrast typography, hairline rules, generous white space and a strict grid that scales from mobile posts to large posters.',
-    tags: ['Typography', 'Grid systems', 'Brand book'],
-  },
-
-  // ── Posters ──────────────────────────────────────────────────────────
-  {
-    id: 'poster-victory-day',
-    title: 'Victory Over Genocide Day',
-    category: 'poster',
-    year: '2026',
-    summary: 'Commemorative poster for the 47th anniversary of 7 January.',
-    description:
-      'A commemorative poster for the 47th anniversary of Victory Over Genocide Day (7 January 1979 – 2026), with bilingual Khmer–English typography, the national colours and doves of peace.',
-    image: '/images/work/poster-victory-day.webp',
-    cover: '/images/work/poster-victory-day-cover.webp',
-    tags: ['Poster', 'Khmer typography', 'Social media'],
-  },
-  {
-    id: 'poster-coffee',
-    title: 'Another Cup of Coffee',
-    category: 'poster',
-    year: '2025',
-    summary: 'Product poster for a coffee brand, made with Adobe Firefly and Photoshop.',
-    description:
-      '“Another day, another cup of coffee.” A product poster for a coffee brand, with cups on natural stone, warm light and minimal type. Created with Adobe Firefly and Adobe Photoshop.',
-    image: '/images/work/poster-coffee.webp',
-    cover: '/images/work/poster-coffee-cover.webp',
-    tags: ['Poster', 'Adobe Firefly', 'Photoshop'],
-  },
-  {
-    id: 'poster-womens-day',
-    title: 'International Women’s Day',
-    category: 'poster',
-    year: '2025',
-    summary: 'Poster celebrating the strength and achievements of women.',
-    description:
-      'A poster for International Women’s Day (8 March), with soft pinks, botanical line art and elegant type honouring the strength and achievements of women.',
-    image: '/images/work/poster-womens-day.webp',
-    cover: '/images/work/poster-womens-day-cover.webp',
-    tags: ['Poster', 'Illustration', 'Social media'],
-  },
-  {
-    id: 'poster-coronation-day',
-    title: 'Coronation Day',
-    category: 'poster',
-    year: '2024',
-    summary: 'Poster for the 20th anniversary of King Norodom Sihamoni’s coronation.',
-    description:
-      'A celebratory poster for the 20th anniversary of the coronation of His Majesty King Norodom Sihamoni, with warm golden light, the royal coat of arms and formal Khmer typography.',
-    image: '/images/work/poster-coronation-day.webp',
-    cover: '/images/work/poster-coronation-day-cover.webp',
-    tags: ['Poster', 'Khmer typography', 'Photo compositing'],
-  },
-  {
-    id: 'poster-pchum-ben',
-    title: 'Pchum Ben Festival',
-    category: 'poster',
-    year: '2024',
-    summary: 'Festival poster for Pchum Ben, the Khmer ancestors’ day.',
-    description:
-      'A poster for Pchum Ben, the Khmer festival honouring ancestors, with traditional offerings, lotus flowers and bright festive Khmer lettering.',
-    image: '/images/work/poster-pchum-ben.webp',
-    cover: '/images/work/poster-pchum-ben-cover.webp',
-    tags: ['Poster', 'Khmer typography', 'Photo compositing'],
   },
 ];

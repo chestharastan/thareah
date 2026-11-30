@@ -14,7 +14,7 @@ const FILTERS: { id: Filter; label: string; count: number }[] = [
   ...PILLARS.map((pillar) => ({ id: pillar.id, label: pillar.title, count: projectsInPillar(pillar.id).length })),
 ];
 
-/** "All projects": every project in a list, filtered by Design / Web / AI */
+/** "All projects": every project in a list, filtered by Web / AI */
 export default function ProjectIndex({
   filter,
   onFilterChange,

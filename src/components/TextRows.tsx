@@ -1,5 +1,5 @@
 const ROWS = [
-  ['Branding', 'Web design', 'Web apps', 'Posters'],
+  ['Websites', 'Web apps', 'Dashboards', 'REST APIs'],
   ['AI agents', 'Telegram bots', 'RAG chatbots', 'Khmer OCR', 'Speech to text'],
 ];
 

@@ -1,4 +1,4 @@
-export type ProjectCategory = 'web' | 'ai' | 'branding' | 'poster';
+export type ProjectCategory = 'web' | 'ai';
 
 export interface Project {
   /** Unique id: lowercase words joined by dashes */
@@ -25,7 +25,7 @@ export interface Project {
   featured?: boolean;
 }
 
-export type PillarId = 'design' | 'web' | 'ai';
+export type PillarId = 'web' | 'ai';
 
 /** A group of work shown in the About cards and the project filters */
 export interface Pillar {

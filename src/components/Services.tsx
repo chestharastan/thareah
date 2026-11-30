@@ -5,13 +5,13 @@ import { EASE_OUT, H2, MaskLines, SectionLabel } from './ui';
 export default function Services() {
   return (
     <section id="services" className="page-x py-24 md:py-36">
-      <SectionLabel index="05">Services</SectionLabel>
+      <SectionLabel index="04">Services</SectionLabel>
       <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <h2 className={H2}>
           <MaskLines lines={['What I', 'can do']} />
         </h2>
         <p className="max-w-sm text-muted md:pb-2">
-          From a logo to a full web app with AI inside: one person, from start to finish.
+          From a landing page to a full web app with AI inside: one person, from start to finish.
         </p>
       </div>
 

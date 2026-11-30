@@ -5,7 +5,7 @@ import { EASE_OUT, H2, MaskLines, SectionLabel } from './ui';
 export default function Experience() {
   return (
     <section id="experience" className="page-x py-24 md:py-36">
-      <SectionLabel index="06">Experience</SectionLabel>
+      <SectionLabel index="05">Experience</SectionLabel>
       <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <h2 className={H2}>
           <MaskLines lines={['Journey']} />

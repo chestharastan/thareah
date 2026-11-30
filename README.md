@@ -1,6 +1,6 @@
 # Thareah — Freelance Portfolio
 
-Portfolio for Thareah, a freelance designer and full-stack developer in Phnom Penh: branding & posters, websites and AI tools.
+Portfolio for Thareah, a freelance full-stack developer and AI engineer in Phnom Penh: websites, web apps and AI tools.
 
 Light mode by default, with a dark mode toggle. Fully responsive, with smooth scrolling and scroll animations
 (a 3D logo in the hero, text that slides left/right, a sideways "Selected work" scroller).
@@ -25,7 +25,7 @@ Everything on the site (text, services, experience, projects) lives in **`src/da
 
 1. Put the image in `public/images/work/` — WebP or JPG, about 1400px wide, ideally under 300 KB.
 2. Copy an entry in `PROJECTS` and edit it:
-   - `category`: `'web'`, `'ai'`, `'branding'` or `'poster'`
+   - `category`: `'web'` or `'ai'`
    - `featured: true` also shows it in the "Selected work" scroller
    - `cover`: optional 4:3 picture for cards and lists (e.g. a mockup); the project page still shows `image`
    - `gallery`: extra images shown when the project is opened
@@ -35,7 +35,7 @@ Everything on the site (text, services, experience, projects) lives in **`src/da
 Lists, filters and counters update automatically.
 
 Other things you can set in `src/data.ts`: your email and social links (`SITE.socials`), and which three
-projects are pictured on the Design / Web / AI cards (`showcase` in `PILLARS`).
+projects are pictured on the Web and AI cards (`showcase` in `PILLARS`).
 
 ## Change the profile
 
@@ -52,7 +52,7 @@ src/
   data.ts            all content
   App.tsx            page order
   components/        one file per section (Hero, TextRows, About, FeaturedWork, ProjectIndex,
-                     DesignGallery, Services, Experience, Contact, Footer, …)
+                     Services, Experience, Contact, Footer, …)
   three/             the 3D logo (Three.js, loaded in the background)
   lib/               smooth scrolling (Lenis) and small helpers
 public/images/work/  project images

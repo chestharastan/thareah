@@ -9,7 +9,6 @@ import TextRows from './components/TextRows';
 import About from './components/About';
 import FeaturedWork from './components/FeaturedWork';
 import ProjectIndex from './components/ProjectIndex';
-import DesignGallery from './components/DesignGallery';
 import Services from './components/Services';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
@@ -31,7 +30,7 @@ export default function App() {
   const [openProject, setOpenProject] = useState<Project | null>(null);
   const [projectFilter, setProjectFilter] = useState<'all' | PillarId>('all');
 
-  // Clicking a Design / Web / AI card shows those projects in the list
+  // Clicking the Web or AI card shows those projects in the list
   const showPillar = useCallback((id: PillarId) => {
     setProjectFilter(id);
     scrollToSection('#projects');
@@ -57,7 +56,6 @@ export default function App() {
         <About onSelectPillar={showPillar} onOpen={setOpenProject} />
         <FeaturedWork onOpen={setOpenProject} />
         <ProjectIndex filter={projectFilter} onFilterChange={setProjectFilter} onOpen={setOpenProject} />
-        <DesignGallery onOpen={setOpenProject} />
         <Services />
         <Experience />
         <Contact />

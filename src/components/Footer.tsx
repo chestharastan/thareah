@@ -97,7 +97,7 @@ export default function Footer() {
         <span>
           © {new Date().getFullYear()} {SITE.name}. All rights reserved.
         </span>
-        <span>Designed &amp; built by {SITE.name}</span>
+        <span>Built by {SITE.name}</span>
       </div>
     </footer>
   );

@@ -26,7 +26,7 @@ export default function About({
       <Statement text={SITE.statement} />
       <Profile onOpen={onOpen} />
 
-      <div className="mt-16 grid gap-3 md:mt-24 md:grid-cols-3 md:gap-4">
+      <div className="mt-16 grid gap-3 md:mt-24 md:grid-cols-2 md:gap-4">
         {PILLARS.map((pillar, i) => (
           <PillarCard key={pillar.id} pillar={pillar} index={i} onSelect={onSelectPillar} />
         ))}
@@ -35,7 +35,7 @@ export default function About({
   );
 }
 
-/** Portrait and a short "who I am", between the statement and the Design / Web / AI cards */
+/** Portrait and a short "who I am", between the statement and the Web / AI cards */
 function Profile({ onOpen }: { onOpen: (project: Project) => void }) {
   const ref = useRef<HTMLElement>(null);
   const still = useReducedMotion();
@@ -143,7 +143,7 @@ const thumbVariants: Variants = {
   }),
 };
 
-/** A Design / Web / AI card. Clicking it shows those projects in the "All projects" list. */
+/** The Web or AI card. Clicking it shows those projects in the "All projects" list. */
 function PillarCard({ pillar, index, onSelect }: { pillar: Pillar; index: number; onSelect: (id: PillarId) => void }) {
   const projects = projectsInPillar(pillar.id);
   const hasPicture = (project: Project) => Number(Boolean(project.cover ?? project.image));

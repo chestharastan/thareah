@@ -58,17 +58,17 @@ export default function Hero({ ready }: { ready: boolean }) {
       <h1 className="type-display text-[min(20vw,22svh)] md:text-[clamp(3.4rem,min(14.5vw,22svh),15rem)]">
         <HeadlineRow x={line1X} rotateX={rotateX} rotateY={tiltY}>
           <Line ready={ready} delay={0}>
-            Design
+            Web
           </Line>
-          <Pill ready={ready} delay={0.45} src="/images/work/poster-coffee.webp" className="max-md:hidden" />
+          <Pill ready={ready} delay={0.45} src="/images/work/novahq.webp" />
         </HeadlineRow>
         <HeadlineRow x={line2X} rotateX={rotateX} rotateY={tiltY} className="justify-end">
           <Line ready={ready} delay={0.08}>
-            Code &amp;
+            Apps &amp;
           </Line>
         </HeadlineRow>
         <HeadlineRow x={line3X} rotateX={rotateX} rotateY={tiltY} className="pl-[4vw] md:pl-[12vw]">
-          <Pill ready={ready} delay={0.55} src="/images/work/khmer-ocr.webp" />
+          <Pill ready={ready} delay={0.55} src="/images/work/thaflow-cover.webp" />
           <Line ready={ready} delay={0.16}>
             AI
           </Line>

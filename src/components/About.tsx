@@ -1,16 +1,30 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform, type MotionValue, type Variants } from 'motion/react';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+  type Variants,
+} from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { PILLARS, SITE, projectsInPillar } from '../data';
+import { PILLARS, PROFILE, PROJECTS, SITE, projectsInPillar } from '../data';
 import type { Pillar, PillarId, Project } from '../types';
 import ProjectImage from './ProjectImage';
-import { EASE_OUT, SectionLabel } from './ui';
+import { ButtonLink, EASE_OUT, Reveal, SectionLabel } from './ui';
 
-export default function About({ onSelectPillar }: { onSelectPillar: (id: PillarId) => void }) {
+export default function About({
+  onSelectPillar,
+  onOpen,
+}: {
+  onSelectPillar: (id: PillarId) => void;
+  onOpen: (project: Project) => void;
+}) {
   return (
     <section id="about" className="page-x py-24 md:py-40">
       <SectionLabel index="01">About</SectionLabel>
       <Statement text={SITE.statement} />
+      <Profile onOpen={onOpen} />
 
       <div className="mt-16 grid gap-3 md:mt-24 md:grid-cols-3 md:gap-4">
         {PILLARS.map((pillar, i) => (
@@ -18,6 +32,90 @@ export default function About({ onSelectPillar }: { onSelectPillar: (id: PillarI
         ))}
       </div>
     </section>
+  );
+}
+
+/** Portrait and a short "who I am", between the statement and the Design / Web / AI cards */
+function Profile({ onOpen }: { onOpen: (project: Project) => void }) {
+  const ref = useRef<HTMLElement>(null);
+  const still = useReducedMotion();
+  const project = PROJECTS.find((p) => p.id === PROFILE.projectId);
+  const socials = SITE.socials.filter((social) => social.url);
+
+  // The photo drifts a little inside its frame as the page scrolls
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const photoY = useTransform(scrollYProgress, [0, 1], still ? ['0%', '0%'] : ['-3.5%', '3.5%']);
+
+  return (
+    <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-end md:gap-12 lg:gap-20">
+      <motion.figure
+        ref={ref}
+        initial={{ clipPath: 'inset(14% 10% 14% 10% round 24px)', opacity: 0 }}
+        whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 24px)', opacity: 1 }}
+        viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+        transition={{ duration: 1.1, ease: EASE_OUT }}
+        className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-surface max-md:max-w-md"
+      >
+        <motion.img
+          src={PROFILE.photo}
+          alt={`${SITE.name} giving a talk, microphone in hand`}
+          width={840}
+          height={1050}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          style={{ y: photoY }}
+          className="absolute inset-x-0 -top-[5%] h-[110%] w-full object-cover"
+        />
+        <figcaption className="absolute bottom-3 left-3 rounded-full bg-bg/90 px-3 py-1.5 type-label text-fg md:bottom-4 md:left-4">
+          {SITE.name} · {SITE.location}
+        </figcaption>
+      </motion.figure>
+
+      <Reveal className="flex flex-col gap-8 md:gap-10">
+        <div>
+          <p className="type-label text-accent-ink">{PROFILE.role}</p>
+          <p className="mt-4 text-[clamp(1.5rem,2.5vw,2.4rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-pretty">
+            {PROFILE.lead}
+          </p>
+          <p className="mt-5 max-w-xl text-lg leading-snug text-muted text-pretty">{PROFILE.text}</p>
+        </div>
+
+        <dl className="grid grid-cols-2 gap-x-6 border-t border-line">
+          {PROFILE.facts.map((fact) => (
+            <div key={fact.label} className="border-b border-line py-4">
+              <dt className="type-label text-muted">{fact.label}</dt>
+              <dd className="mt-1.5 font-semibold md:text-lg">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <ButtonLink href="#contact">Let's talk</ButtonLink>
+          {project && (
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              className="group inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-semibold uppercase tracking-wide transition-colors duration-300 hover:border-fg"
+            >
+              See {project.title}
+              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+            </button>
+          )}
+          {socials.map((social) => (
+            <a
+              key={social.label}
+              href={social.url}
+              target="_blank"
+              rel="noreferrer"
+              className="px-2 py-2 text-sm font-medium underline decoration-line underline-offset-4 transition-colors hover:text-accent-ink"
+            >
+              {social.label}
+            </a>
+          ))}
+        </div>
+      </Reveal>
+    </div>
   );
 }
 

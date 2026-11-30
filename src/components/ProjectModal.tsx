@@ -102,16 +102,32 @@ export default function ProjectModal({
                 <p className="text-xl leading-snug text-pretty md:text-2xl">
                   {project.description ?? project.summary}
                 </p>
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-black"
-                  >
-                    Visit live site
-                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
-                  </a>
+                {(project.liveUrl || project.links) && (
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-black"
+                      >
+                        Visit live site
+                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+                      </a>
+                    )}
+                    {project.links?.map((link) => (
+                      <a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-semibold uppercase tracking-wide transition-colors duration-300 hover:border-fg"
+                      >
+                        {link.label}
+                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+                      </a>
+                    ))}
+                  </div>
                 )}
               </div>
 

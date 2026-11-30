@@ -1,6 +1,6 @@
 const ROWS = [
   ['Branding', 'Web design', 'Web apps', 'Posters'],
-  ['AI agents', 'Telegram bots', 'RAG chatbots', 'OCR'],
+  ['AI agents', 'Telegram bots', 'RAG chatbots', 'Khmer OCR', 'Speech to text'],
 ];
 
 /** Two rows of big words that slide in opposite directions on their own */

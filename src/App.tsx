@@ -54,7 +54,7 @@ export default function App() {
       <main className="overflow-x-clip">
         <Hero ready={ready} />
         <TextRows />
-        <About onSelectPillar={showPillar} />
+        <About onSelectPillar={showPillar} onOpen={setOpenProject} />
         <FeaturedWork onOpen={setOpenProject} />
         <ProjectIndex filter={projectFilter} onFilterChange={setProjectFilter} onOpen={setOpenProject} />
         <DesignGallery onOpen={setOpenProject} />

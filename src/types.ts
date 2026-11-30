@@ -19,6 +19,8 @@ export interface Project {
   tags?: string[];
   metrics?: { label: string; value: string }[];
   liveUrl?: string;
+  /** Other places to see the project (source code, model card…), shown as buttons next to the live site */
+  links?: { label: string; url: string }[];
   /** Also show this project in the "Selected work" scroller */
   featured?: boolean;
 }

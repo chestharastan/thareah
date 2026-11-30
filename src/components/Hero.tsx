@@ -8,7 +8,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react';
-import { SITE } from '../data';
+import { PROFILE, SITE } from '../data';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import Hero3D from './Hero3D';
 import { ButtonLink, EASE_OUT } from './ui';
@@ -83,7 +83,17 @@ export default function Hero({ ready }: { ready: boolean }) {
       )}
 
       <FadeIn ready={ready} delay={0.7} className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-        <p className="max-w-[30rem] text-lg leading-snug text-pretty md:text-xl">{SITE.intro}</p>
+        <div className="flex items-center gap-4">
+          <img
+            src={PROFILE.avatar}
+            alt={SITE.name}
+            width={64}
+            height={64}
+            draggable={false}
+            className="size-14 shrink-0 rounded-full bg-surface object-cover md:size-16"
+          />
+          <p className="max-w-[32rem] text-lg leading-snug text-pretty md:text-xl">{SITE.intro}</p>
+        </div>
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="#work">See my work</ButtonLink>
           <ButtonLink href="#contact" variant="outline">

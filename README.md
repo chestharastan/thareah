@@ -29,12 +29,21 @@ Everything on the site (text, services, experience, projects) lives in **`src/da
    - `featured: true` also shows it in the "Selected work" scroller
    - `cover`: optional 4:3 picture for cards and lists (e.g. a mockup); the project page still shows `image`
    - `gallery`: extra images shown when the project is opened
+   - `liveUrl` and `links`: the "Visit live site" button and any extra buttons (GitHub, Hugging Face…)
    - no image yet? Leave `image` out and a cover is generated
 
 Lists, filters and counters update automatically.
 
 Other things you can set in `src/data.ts`: your email and social links (`SITE.socials`), and which three
 projects are pictured on the Design / Web / AI cards (`showcase` in `PILLARS`).
+
+## Change the profile
+
+The photo and the short "who I am" text in the About section come from `PROFILE` in `src/data.ts`.
+To change the photo, replace these two files:
+
+- `public/images/profile.webp`: the portrait, 4:5 (about 840 × 1050)
+- `public/images/profile-avatar.webp`: the small round picture in the hero, square with the face in the middle
 
 ## Structure
 
